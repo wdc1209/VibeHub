@@ -56,10 +56,10 @@ Vibe Hub 位于“输入”和“发送”之间。
 - 本地 app 包：`vibe-hub-mac/dist/VibeHub.app`
 - GitHub 发布压缩包：`vibe-hub-mac/dist/VibeHub-macOS-<version>.zip`
 
-发布流程见 [RELEASE.md](/Users/nethon/.openclaw/workspace-main/vibe-hub/RELEASE.md)。  
-当前版本发布说明见 [RELEASE-NOTES-1.0.0.md](/Users/nethon/.openclaw/workspace-main/vibe-hub/RELEASE-NOTES-1.0.0.md)。  
-隐私说明见 [PRIVACY.md](/Users/nethon/.openclaw/workspace-main/vibe-hub/PRIVACY.md)。  
-密钥与安全说明见 [SECURITY.md](/Users/nethon/.openclaw/workspace-main/vibe-hub/SECURITY.md)。
+发布流程见 [RELEASE.md](./RELEASE.md)。  
+当前版本发布说明见 [RELEASE-NOTES-1.0.0.md](./RELEASE-NOTES-1.0.0.md)。  
+隐私说明见 [PRIVACY.md](./PRIVACY.md)。  
+密钥与安全说明见 [SECURITY.md](./SECURITY.md)。
 
 ## 安装
 
@@ -79,8 +79,8 @@ Vibe Hub 位于“输入”和“发送”之间。
 
 模板文件：
 
-- [.env.example](/Users/nethon/.openclaw/workspace-main/vibe-hub/.env.example)
-- [examples/llm.example.json](/Users/nethon/.openclaw/workspace-main/vibe-hub/examples/llm.example.json)
+- [.env.example](./.env.example)
+- [examples/llm.example.json](./examples/llm.example.json)
 
 推荐流程：
 
@@ -100,6 +100,12 @@ Vibe Hub 位于“输入”和“发送”之间。
 - 所有密钥都应只保留在本地。不要提交 `.vibe-hub/`、`.env`、API key、记忆文件或个人运行日志。
 - 如果你使用云端语音识别或 LLM，请在本地通过 `VIBE_HUB_LLM_API_KEY` 或你自己的本地配置方式写入。
 - 如有需要，也可以让其他 AI 工具在本地帮你生成配置文件，但真实 key 只应保留在你自己的机器上。
+
+## 终端 CLI 兼容与配套诊断
+
+- **Claude Code / OpenAI Codex 路由兼容（2026.12+）**：结构化 Prompt 分发默认保留代码块边界与文件路径锚点，适配 `Claude Code`、`Codex`、`Cline`、`VS Code` 与 `OpenClaw`。
+- **本地配额与缓存巡检配套**：高频并发分发多终端任务时，可配合同源零依赖本地诊断工具 [ai-cli-doctor](https://github.com/wdc1209/ai-cli-doctor) 扫描 `.jsonl` 会话膨胀与 Codex 线程中途缓存掉零问题。
+- 欢迎提交新目标适配器或修复 PR，详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 ## 许可证
 

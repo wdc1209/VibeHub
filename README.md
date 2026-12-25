@@ -56,10 +56,10 @@ Current macOS packaging is available under `vibe-hub-mac/`.
 - local app bundle: `vibe-hub-mac/dist/VibeHub.app`
 - GitHub release zip: `vibe-hub-mac/dist/VibeHub-macOS-<version>.zip`
 
-See [RELEASE.md](/Users/nethon/.openclaw/workspace-main/vibe-hub/RELEASE.md) for release steps.  
-See [RELEASE-NOTES-1.0.0.md](/Users/nethon/.openclaw/workspace-main/vibe-hub/RELEASE-NOTES-1.0.0.md) for the current release notes.  
-See [PRIVACY.md](/Users/nethon/.openclaw/workspace-main/vibe-hub/PRIVACY.md) for the privacy note.  
-See [SECURITY.md](/Users/nethon/.openclaw/workspace-main/vibe-hub/SECURITY.md) for secret-handling guidance.
+See [RELEASE.md](./RELEASE.md) for release steps.  
+See [RELEASE-NOTES-1.0.0.md](./RELEASE-NOTES-1.0.0.md) for the current release notes.  
+See [PRIVACY.md](./PRIVACY.md) for the privacy note.  
+See [SECURITY.md](./SECURITY.md) for secret-handling guidance.
 
 ## Installation
 
@@ -79,8 +79,8 @@ Users may need to configure a few local-only items:
 
 Templates:
 
-- [.env.example](/Users/nethon/.openclaw/workspace-main/vibe-hub/.env.example)
-- [examples/llm.example.json](/Users/nethon/.openclaw/workspace-main/vibe-hub/examples/llm.example.json)
+- [.env.example](./.env.example)
+- [examples/llm.example.json](./examples/llm.example.json)
 
 Recommended flow:
 
@@ -100,6 +100,12 @@ If needed, you may use another AI tool locally to help generate the config, but 
 - Keep secrets local. Do not commit `.vibe-hub/`, `.env`, API keys, memory files, or personal runtime logs.
 - If you use a cloud speech or LLM provider, set the key locally with `VIBE_HUB_LLM_API_KEY` or your own local config flow.
 - If needed, you can use another AI tool locally to help write your API-key config, but keep the real key only on your own machine.
+
+## Target CLI Compatibility & Session Telemetry
+
+- **Claude Code & OpenAI Codex CLI (2026.12+)**: Structured prompts dispatched from Vibe Hub preserve markdown fenced blocks and file-path anchors across terminal and IDE targets (`Claude Code`, `Codex`, `Cline`, `VS Code`, `OpenClaw`).
+- **Quota & Cache Health Companion**: When running high-frequency multi-target sessions on macOS, pair Vibe Hub with [ai-cli-doctor](https://github.com/wdc1209/ai-cli-doctor) (zero-dependency local `.jsonl` session auditor) to detect silent Claude Code tool-output bloat or mid-thread Codex `cached_input_tokens` drops.
+- Contributions and target-adapter PRs are welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License
 
